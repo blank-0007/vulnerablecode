@@ -31,6 +31,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer2(self):
         with open(os.path.join(TEST_DATA, "github_osv_test_2.json")) as f:
             mock_response = json.load(f)
@@ -45,6 +61,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer3(self):
         with open(os.path.join(TEST_DATA, "github_osv_test_3.json")) as f:
             mock_response = json.load(f)
@@ -58,6 +90,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer4(self):
         with open(os.path.join(TEST_DATA, "github_osv_test_4.json")) as f:
             mock_response = json.load(f)
@@ -70,6 +118,22 @@ class GithubOSVImporter(TestCase):
         )
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
+
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
 
     def test_github_osv_importer5(self):
         # test golang
@@ -85,6 +149,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer6(self):
         # test golang
         with open(os.path.join(TEST_DATA, "github_osv_test_6.json")) as f:
@@ -99,6 +179,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer7(self):
         with open(os.path.join(TEST_DATA, "github_osv_test_7.json")) as f:
             mock_response = json.load(f)
@@ -112,6 +208,22 @@ class GithubOSVImporter(TestCase):
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
 
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases
+
     def test_github_osv_importer8(self):
         with open(os.path.join(TEST_DATA, "github_osv_test_8.json")) as f:
             mock_response = json.load(f)
@@ -124,3 +236,19 @@ class GithubOSVImporter(TestCase):
         )
         result = imported_data.to_dict()
         util_tests.check_results_against_json(result, expected_file)
+
+    def test_parse_advisory_data_skips_overlong_aliases(self):
+        long_alias = "A" * 51
+        mock_response = {
+            "id": "GHSA-test-0001-0001",
+            "aliases": ["CVE-2024-0001", long_alias],
+            "affected": [],
+        }
+        imported_data = parse_advisory_data(
+            mock_response,
+            supported_ecosystems=["pypi"],
+            advisory_url="https://github.com/github/advisory-database/blob/main/advisories/test.json",
+        )
+        assert "CVE-2024-0001" in imported_data.aliases
+        assert "GHSA-test-0001-0001" in imported_data.aliases
+        assert long_alias not in imported_data.aliases

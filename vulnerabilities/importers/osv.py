@@ -62,7 +62,7 @@ def parse_advisory_data(
     aliases = raw_data.get("aliases") or []
     if raw_id:
         aliases.append(raw_id)
-        aliases = dedupe(original=aliases)
+    aliases = [a for a in dedupe(original=aliases) if len(a) <= 50]
 
     date_published = get_published_date(raw_data=raw_data)
     severities = list(get_severities(raw_data=raw_data))
